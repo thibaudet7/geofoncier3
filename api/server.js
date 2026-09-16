@@ -82,9 +82,90 @@ if (!process.env.VERCEL) {
     app.use('/uploads', express.static(path.join(__dirname, '../uploads')))
 }
 
-// Politique de confidentialité (page statique pour Play Store)
+// Pages légales (URLs publiques requises par le Play Store)
+const legalPageStyle = `
+  <style>
+    body{font-family:system-ui,-apple-system,sans-serif;max-width:700px;margin:0 auto;padding:2rem 1rem;color:#333;line-height:1.7;font-size:0.95rem}
+    h1{color:#1a3a5c;border-bottom:2px solid #3498db;padding-bottom:0.5rem}
+    h2{color:#2c3e50;margin-top:1.5rem}
+    a{color:#3498db}
+    .contact{background:#f0f4f8;padding:1rem;border-radius:8px;margin-top:1.5rem}
+  </style>`
+
 app.get('/politique-confidentialite', (req, res) => {
-    res.sendFile(path.join(__dirname, '../public/politique-confidentialite.html'))
+    res.send(`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Politique de confidentialité — GéoFoncier</title>${legalPageStyle}</head><body>
+    <h1>Politique de confidentialité</h1>
+    <p><em>Dernière mise à jour : Septembre 2026</em></p>
+    <h2>1. Collecte des données</h2>
+    <p>Nous collectons les données suivantes lors de l'inscription : nom complet, email, téléphone, type et numéro de pièce d'identité, localisation. Ces données sont nécessaires au fonctionnement du service.</p>
+    <h2>2. Utilisation des données</h2>
+    <p>Vos données sont utilisées pour :</p>
+    <ul>
+      <li>Gérer votre compte et authentification</li>
+      <li>Permettre la mise en relation acheteur-vendeur (après approbation admin)</li>
+      <li>Traiter les paiements via Flutterwave</li>
+      <li>Vous envoyer des notifications relatives à votre compte</li>
+    </ul>
+    <h2>3. Partage des données</h2>
+    <p>Vos coordonnées ne sont transmises à un tiers qu'après votre consentement explicite (demande de contact approuvée par l'administrateur). Nous ne vendons jamais vos données personnelles.</p>
+    <h2>4. Stockage et sécurité</h2>
+    <p>Les données sont stockées sur des serveurs sécurisés (Supabase). Les mots de passe sont chiffrés. L'accès aux données est protégé par authentification JWT.</p>
+    <h2>5. Vos droits</h2>
+    <p>Conformément à la réglementation, vous disposez d'un droit d'accès, de rectification et de suppression de vos données. Contactez-nous à <a href="mailto:monvillage.cm@gmail.com">monvillage.cm@gmail.com</a> pour exercer ces droits.</p>
+    <h2>6. Cookies</h2>
+    <p>L'application utilise le stockage local (localStorage) pour maintenir votre session de connexion. Aucun cookie tiers n'est utilisé à des fins publicitaires.</p>
+    <div class="contact"><strong>Contact :</strong> monvillage.cm@gmail.com | +237 621 703 945</div>
+    </body></html>`)
+})
+
+app.get('/suppression-compte', (req, res) => {
+    res.send(`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Suppression de compte — GéoFoncier</title>${legalPageStyle}</head><body>
+    <h1>Suppression de compte et des données</h1>
+    <p><em>Dernière mise à jour : Septembre 2026</em></p>
+    <h2>Supprimer votre compte</h2>
+    <p>Vous pouvez demander la suppression complète de votre compte GéoFoncier à tout moment. Pour ce faire :</p>
+    <ol>
+      <li>Envoyez un email à <a href="mailto:monvillage.cm@gmail.com">monvillage.cm@gmail.com</a> avec l'objet <strong>« Suppression de compte »</strong></li>
+      <li>Indiquez l'adresse email ou le numéro de téléphone associé à votre compte</li>
+      <li>Votre demande sera traitée dans un délai de <strong>7 jours ouvrables</strong></li>
+    </ol>
+    <h2>Données supprimées</h2>
+    <p>Lors de la suppression de votre compte, les données suivantes seront définitivement effacées :</p>
+    <ul>
+      <li>Vos informations personnelles (nom, email, téléphone, pièce d'identité)</li>
+      <li>Vos parcelles enregistrées et documents associés</li>
+      <li>Vos photos de terrain</li>
+      <li>Vos demandes de contact et notifications</li>
+      <li>Votre historique d'abonnement</li>
+    </ul>
+    <h2>Données conservées</h2>
+    <p>Conformément à nos obligations légales, les enregistrements de transactions financières peuvent être conservés pendant une durée maximale de 5 ans après la suppression du compte.</p>
+    <div class="contact"><strong>Contact :</strong> monvillage.cm@gmail.com | +237 621 703 945</div>
+    </body></html>`)
+})
+
+app.get('/suppression-donnees', (req, res) => {
+    res.send(`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Suppression de données — GéoFoncier</title>${legalPageStyle}</head><body>
+    <h1>Demande de suppression de données</h1>
+    <p><em>Dernière mise à jour : Septembre 2026</em></p>
+    <h2>Supprimer certaines données</h2>
+    <p>Si vous souhaitez supprimer certaines données de votre compte sans fermer le compte entièrement, vous pouvez en faire la demande :</p>
+    <ol>
+      <li>Envoyez un email à <a href="mailto:monvillage.cm@gmail.com">monvillage.cm@gmail.com</a> avec l'objet <strong>« Suppression de données »</strong></li>
+      <li>Précisez les données que vous souhaitez supprimer (parcelles, documents, photos, informations personnelles spécifiques)</li>
+      <li>Votre demande sera traitée dans un délai de <strong>7 jours ouvrables</strong></li>
+    </ol>
+    <h2>Données pouvant être supprimées sur demande</h2>
+    <ul>
+      <li>Parcelles enregistrées et leurs documents</li>
+      <li>Photos de terrain</li>
+      <li>Historique de notifications</li>
+      <li>Demandes de contact</li>
+    </ul>
+    <h2>Suppression complète du compte</h2>
+    <p>Pour supprimer l'intégralité de vos données et votre compte, rendez-vous sur notre page <a href="/suppression-compte">Suppression de compte</a>.</p>
+    <div class="contact"><strong>Contact :</strong> monvillage.cm@gmail.com | +237 621 703 945</div>
+    </body></html>`)
 })
 
 // Visit tracking (fire-and-forget on page load)
