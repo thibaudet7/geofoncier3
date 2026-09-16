@@ -2286,19 +2286,22 @@
             <p><strong>Propriétaire :</strong> Paiement par parcelle enregistrée, calculé selon la superficie (à partir de 5 000 XAF).</p>
             <p>Les paiements sont traités par Flutterwave. Aucun remboursement n'est effectué après activation de l'abonnement.</p>
 
-            <h3>4. Responsabilités</h3>
+            <h3>4. Commission sur les ventes</h3>
+            <p>En cas de vente effective d'un terrain référencé sur la plateforme GéoFoncier, une commission de <strong>5 % du montant de la transaction</strong> est due aux propriétaires de GéoFoncier. Cette commission rémunère le service de mise en relation, de référencement et de visibilité offert par la plateforme. Le paiement de cette commission est une condition d'utilisation acceptée lors de l'inscription.</p>
+
+            <h3>5. Responsabilités</h3>
             <p>GéoFoncier facilite la mise en relation entre acheteurs et vendeurs mais ne garantit pas la validité juridique des titres fonciers. L'utilisateur est responsable de la vérification des documents auprès des autorités compétentes.</p>
 
-            <h3>5. Données et propriété intellectuelle</h3>
+            <h3>6. Données et propriété intellectuelle</h3>
             <p>Les données cartographiques et les informations saisies par les utilisateurs restent leur propriété. GéoFoncier dispose d'un droit d'utilisation pour le fonctionnement de la plateforme.</p>
 
-            <h3>6. Résiliation</h3>
+            <h3>7. Résiliation</h3>
             <p>L'utilisateur peut supprimer son compte à tout moment en contactant l'administrateur. GéoFoncier se réserve le droit de suspendre un compte en cas de violation des présentes conditions.</p>
 
-            <h3>7. Modification</h3>
+            <h3>8. Modification</h3>
             <p>GéoFoncier se réserve le droit de modifier ces conditions. Les utilisateurs seront informés par notification.</p>
 
-            <p style="margin-top:1rem;color:#666;"><em>Dernière mise à jour : Août 2026</em></p>
+            <p style="margin-top:1rem;color:#666;"><em>Dernière mise à jour : Septembre 2026</em></p>
         </div>
     </div>
 </div>
@@ -4551,8 +4554,8 @@
             );
 
             if (parcelle) {
-                const center = L.polygon(parcelle.coordinates).getBounds().getCenter();
-                map.setView(center, isMobile ? 15 : 16);
+                const poly = L.polygon(parcelle.coordinates);
+                map.fitBounds(poly.getBounds().pad(-0.3), { maxZoom: 22 });
                 showParcelleDetails(parcelle);
                 showNotification('Parcelle trouvée', 'success');
             } else {
@@ -4682,8 +4685,8 @@
         function focusOnParcelle(parcelleId) {
             const parcelle = sampleParcelles.find(p => p.id === parcelleId);
             if (parcelle) {
-                const center = L.polygon(parcelle.coordinates).getBounds().getCenter();
-                map.setView(center, isMobile ? 15 : 16);
+                const poly = L.polygon(parcelle.coordinates);
+                map.fitBounds(poly.getBounds().pad(-0.3), { maxZoom: 22 });
                 showParcelleDetails(parcelle);
                 
                 // Fermer la sidebar mobile si ouverte
@@ -7742,6 +7745,11 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="footer-contacts">
             <span><i class="fas fa-envelope"></i> <a href="mailto:monvillage.cm@gmail.com">monvillage.cm@gmail.com</a></span>
             <span><i class="fas fa-phone"></i> <a href="tel:+237621703945">+237 621 703 945</a></span>
+        </div>
+        <div style="margin-top:0.3rem;">
+            <a href="#" onclick="event.preventDefault(); openModal('conditionsModal')" style="color:#aaa;text-decoration:underline;font-size:0.8rem;">Conditions d'utilisation</a>
+            <span style="color:#555;margin:0 0.5rem;">|</span>
+            <a href="/politique-confidentialite" target="_blank" style="color:#aaa;text-decoration:underline;font-size:0.8rem;">Politique de confidentialité</a>
         </div>
         <div>&copy; 2026 GéoFoncier — Gestion des parcelles foncières au Cameroun</div>
     </footer>
