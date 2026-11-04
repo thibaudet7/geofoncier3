@@ -718,6 +718,22 @@
             background: rgba(52, 152, 219, 0.1);
         }
 
+        /* Labels matricule sur les parcelles */
+        .parcelle-label {
+            background: none !important;
+            border: none !important;
+            box-shadow: none !important;
+            font-size: 11px;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 4px #000, 0 0 2px #000;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+        .parcelle-label::before {
+            display: none;
+        }
+
         /* Animations pour les chevauchements */
         .overlap-zone {
             animation: pulse-overlap 2s infinite;
@@ -3917,6 +3933,12 @@
                     polygon.bindPopup(popupContent, {
                         maxWidth: isMobile ? Math.min(280, window.innerWidth - 40) : 300,
                         className: isMobile ? 'mobile-popup' : 'desktop-popup'
+                    });
+
+                    polygon.bindTooltip(parcelle.matricule, {
+                        permanent: true,
+                        direction: 'center',
+                        className: 'parcelle-label'
                     });
 
                     polygon.on('click', function(e) {
