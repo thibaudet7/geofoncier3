@@ -3351,9 +3351,9 @@
                 maxZoom: 19
             });
  
-            const satelliteLayer = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+            const satelliteLayer = L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
                 attribution: '© Google Maps',
-                maxZoom: 20
+                maxZoom: 22
             });
  
             const topoLayer = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
@@ -3402,11 +3402,8 @@
             loadArrondissements();
             loadParcelles();
             
-            // Détecter les chevauchements après chargement des parcelles
-            setTimeout(() => {
-                console.log('🔍 Lancement détection des chevauchements...');
-                detectOverlaps();
-            }, 1500);
+            // La détection des chevauchements est lancée automatiquement
+            // à la fin de loadParcelles() (après chargement effectif)
  
             // Configuration responsive des popups
             configureResponsivePopups();
@@ -3897,6 +3894,9 @@
                 console.error('❌ Erreur fetch parcelles:', err);
                 return;
             }
+
+            // Détection automatique des chevauchements après chargement réel
+            detectOverlaps();
 
             sampleParcelles.forEach((parcelle, index) => {
                 try {
