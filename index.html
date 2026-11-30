@@ -2295,11 +2295,11 @@
             <p>Les présentes conditions régissent l'utilisation de la plateforme GéoFoncier, application de gestion des parcelles foncières au Cameroun.</p>
 
             <h3>2. Inscription et compte</h3>
-            <p>L'inscription nécessite le paiement d'un abonnement selon le type d'utilisateur (client ou propriétaire). Les informations fournies doivent être exactes et à jour. Tout compte créé avec de fausses informations pourra être suspendu.</p>
+            <p>L'inscription nécessite le paiement d'un abonnement pour les clients. L'enregistrement des parcelles par les propriétaires est gratuit. Les informations fournies doivent être exactes et à jour. Tout compte créé avec de fausses informations pourra être suspendu.</p>
 
             <h3>3. Abonnements et paiements</h3>
             <p><strong>Client :</strong> Abonnement mensuel ou annuel requis pour accéder aux coordonnées des propriétaires. Tarifs : 5 000 XAF/mois ou 50 000 XAF/an (Afrique) ; 50 000 XAF/mois ou 500 000 XAF/an (Hors Afrique).</p>
-            <p><strong>Propriétaire :</strong> Paiement par parcelle enregistrée, calculé selon la superficie (à partir de 5 000 XAF).</p>
+            <p><strong>Propriétaire :</strong> L'enregistrement des parcelles est entièrement gratuit.</p>
             <p>Les paiements sont traités par Flutterwave. Aucun remboursement n'est effectué après activation de l'abonnement.</p>
 
             <h3>4. Commission sur les ventes</h3>
@@ -5101,9 +5101,6 @@
                     if (typeof updateCoordinatesHelp === 'function') updateCoordinatesHelp();
                     if (typeof showTextMode === 'function') showTextMode();
                     loadParcelles();
-                } else if (result.code === 'SUBSCRIPTION_REQUIRED') {
-                    showNotification('L\'abonnement n\'a pas été activé correctement. Veuillez réessayer ou contacter le support.', 'error');
-                    openModal('addParcelleModal');
                 } else {
                     throw new Error(result.error || 'Erreur serveur');
                 }
@@ -5719,14 +5716,6 @@
                     console.log('❌ === ÉCHEC ===');
                     console.log('Erreur:', result.error);
 
-                    // Abonnement requis : le tarif est calculé automatiquement sur la
-                    // superficie du polygone, renvoyée par le serveur.
-                    if (result.code === 'SUBSCRIPTION_REQUIRED') {
-                        closeModal('addParcelleModal');
-                        showParcellePaymentConfirm(result.superficie || 0, result.amount || 0, result.currency || 'XAF');
-                        return;
-                    }
-
                     throw new Error(result.error || 'Erreur inconnue du serveur');
                 }
                 
@@ -6109,7 +6098,7 @@
                 throw new Error('Serveur non accessible');
             }
 
-            // Propriétaires : inscription gratuite (paiement par parcelle plus tard)
+            // Propriétaires : inscription et enregistrement des parcelles gratuits
             if (userData.type_utilisateur === 'proprietaire') {
                 const response = await fetch('/api/auth/register', {
                     method: 'POST',
